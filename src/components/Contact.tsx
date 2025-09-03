@@ -31,6 +31,15 @@ const Contact = () => {
       {/* BMW-style accent lines */}
       <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-blue-500 to-transparent"></div>
       
+      {/* Background image */}
+      <div className="absolute inset-0 opacity-10">
+        <img 
+          src="https://images.pexels.com/photos/163016/crash-test-collision-60-km-h-distraction-163016.jpeg"
+          alt="RC Racing Background"
+          className="w-full h-full object-cover"
+        />
+      </div>
+      
       <div className="max-w-7xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 30 }}

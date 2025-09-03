@@ -16,21 +16,21 @@ const Services = () => {
       title: "Premium Bar",
       description: "Sophisticated cocktails and beverages in our upscale lounge setting",
       features: ["Craft cocktails", "Premium spirits", "Wine selection"],
-      image: "https://images.pexels.com/photos/2544829/pexels-photo-2544829.jpeg"
+      image: "https://images.pexels.com/photos/1267320/pexels-photo-1267320.jpeg"
     },
     {
       icon: <Wrench className="w-8 h-8" />,
       title: "Tech Center",
       description: "Professional maintenance and tuning services for your RC vehicles",
       features: ["Expert tuning", "Part upgrades", "Performance optimization"],
-      image: "https://images.pexels.com/photos/2244746/pexels-photo-2244746.jpeg"
+      image: "https://images.pexels.com/photos/190819/pexels-photo-190819.jpeg"
     },
     {
       icon: <Gamepad2 className="w-8 h-8" />,
       title: "Gaming Lounge",
       description: "Racing simulators and entertainment while you wait",
       features: ["Racing simulators", "Comfortable seating", "Tournament hosting"],
-      image: "https://images.pexels.com/photos/3165335/pexels-photo-3165335.jpeg"
+      image: "https://images.pexels.com/photos/442576/pexels-photo-442576.jpeg"
     }
   ];
 

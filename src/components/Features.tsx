@@ -85,6 +85,17 @@ const Features = () => {
               whileHover={{ scale: 1.05, rotateY: 5 }}
               className="group relative bg-gradient-to-br from-gray-900 to-gray-800 rounded-2xl p-8 border border-gray-700 hover:border-blue-500/50 transition-all duration-500"
             >
+              {/* Feature background images */}
+              <div className="absolute inset-0 opacity-20 group-hover:opacity-30 transition-opacity duration-500 rounded-2xl overflow-hidden">
+                <img 
+                  src={index === 0 ? "https://images.pexels.com/photos/544966/pexels-photo-544966.jpeg" : 
+                       index === 1 ? "https://images.pexels.com/photos/358070/pexels-photo-358070.jpeg" :
+                       index === 2 ? "https://images.pexels.com/photos/1119796/pexels-photo-1119796.jpeg" :
+                       "https://images.pexels.com/photos/1267320/pexels-photo-1267320.jpeg"}
+                  alt={feature.title}
+                  className="w-full h-full object-cover"
+                />
+              </div>
               <div className="relative z-10">
                 <div className={`inline-flex p-4 rounded-xl bg-gradient-to-r ${feature.gradient} mb-6 group-hover:scale-110 transition-transform duration-300`}>
                   {feature.icon}

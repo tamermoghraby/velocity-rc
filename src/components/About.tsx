@@ -63,25 +63,48 @@ const About = () => {
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
             viewport={{ once: true }}
-            className="grid grid-cols-2 gap-8"
+            className="space-y-8"
           >
-            {stats.map((stat, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, scale: 0.8 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                viewport={{ once: true }}
-                whileHover={{ scale: 1.05 }}
-                className="text-center p-8 bg-gradient-to-br from-gray-900 to-gray-800 rounded-2xl border border-gray-700 hover:border-blue-500/50 transition-all duration-300"
-              >
-                <div className="inline-flex p-4 rounded-xl bg-gradient-to-r from-blue-600 to-blue-700 mb-4">
-                  {React.cloneElement(stat.icon, { className: "w-6 h-6" })}
-                </div>
-                <div className="text-3xl font-bold text-blue-400 mb-2">{stat.value}</div>
-                <div className="text-gray-400 font-medium">{stat.label}</div>
-              </motion.div>
-            ))}
+            {/* Image showcase */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.8 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.8 }}
+              viewport={{ once: true }}
+              className="relative rounded-2xl overflow-hidden border border-gray-700 hover:border-blue-500/50 transition-all duration-300"
+            >
+              <img 
+                src="https://images.pexels.com/photos/163016/crash-test-collision-60-km-h-distraction-163016.jpeg"
+                alt="RC Car Racing Track"
+                className="w-full h-64 object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+              <div className="absolute bottom-4 left-4 text-white">
+                <h3 className="text-xl font-bold">Professional Racing Circuit</h3>
+                <p className="text-gray-300">State-of-the-art track design</p>
+              </div>
+            </motion.div>
+
+            {/* Stats Grid */}
+            <div className="grid grid-cols-2 gap-6">
+              {stats.map((stat, index) => (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, scale: 0.8 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.6, delay: index * 0.1 }}
+                  viewport={{ once: true }}
+                  whileHover={{ scale: 1.05 }}
+                  className="text-center p-6 bg-gradient-to-br from-gray-900 to-gray-800 rounded-2xl border border-gray-700 hover:border-blue-500/50 transition-all duration-300"
+                >
+                  <div className="inline-flex p-3 rounded-xl bg-gradient-to-r from-blue-600 to-blue-700 mb-3">
+                    {React.cloneElement(stat.icon, { className: "w-5 h-5" })}
+                  </div>
+                  <div className="text-2xl font-bold text-blue-400 mb-1">{stat.value}</div>
+                  <div className="text-gray-400 font-medium text-sm">{stat.label}</div>
+                </motion.div>
+              ))}
+            </div>
           </motion.div>
         </div>
       </div>

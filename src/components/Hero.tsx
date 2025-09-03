@@ -8,6 +8,14 @@ const Hero = () => {
       {/* BMW-inspired gradient background */}
       <div className="absolute inset-0 bg-gradient-to-br from-blue-900 via-black to-blue-800">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-blue-500/20 via-transparent to-transparent"></div>
+        {/* Hero background image */}
+        <div className="absolute inset-0 opacity-40">
+          <img 
+            src="https://images.pexels.com/photos/163016/crash-test-collision-60-km-h-distraction-163016.jpeg" 
+            alt="RC Racing Track"
+            className="w-full h-full object-cover"
+          />
+        </div>
       </div>
 
       {/* Animated grid pattern */}
@@ -52,6 +60,37 @@ const Hero = () => {
           <button className="group px-8 py-4 border-2 border-gray-400 hover:border-blue-500 rounded-lg font-semibold text-lg transition-all duration-300 hover:bg-blue-500/10">
             Explore Facilities
           </button>
+        </motion.div>
+
+        {/* Featured images preview */}
+        <motion.div
+          initial={{ opacity: 0, y: 50 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, delay: 1 }}
+          className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto"
+        >
+          {[
+            { src: "https://images.pexels.com/photos/358070/pexels-photo-358070.jpeg", title: "Racing" },
+            { src: "https://images.pexels.com/photos/544966/pexels-photo-544966.jpeg", title: "Drifting" },
+            { src: "https://images.pexels.com/photos/1119796/pexels-photo-1119796.jpeg", title: "Off-Road" },
+            { src: "https://images.pexels.com/photos/302899/pexels-photo-302899.jpeg", title: "Lounge" }
+          ].map((preview, index) => (
+            <motion.div
+              key={index}
+              whileHover={{ scale: 1.05, y: -5 }}
+              className="group relative aspect-square rounded-xl overflow-hidden border border-gray-700 hover:border-blue-500/50 transition-all duration-300"
+            >
+              <img 
+                src={preview.src}
+                alt={preview.title}
+                className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-60 group-hover:opacity-40 transition-opacity duration-300"></div>
+              <div className="absolute bottom-2 left-2 text-white">
+                <p className="text-sm font-semibold">{preview.title}</p>
+              </div>
+            </motion.div>
+          ))}
         </motion.div>
       </div>
 

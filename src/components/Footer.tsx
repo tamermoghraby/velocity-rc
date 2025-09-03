@@ -12,6 +12,15 @@ const Footer = () => {
 
   return (
     <footer className="bg-black border-t border-gray-800">
+      {/* Background pattern */}
+      <div className="absolute inset-0 opacity-5">
+        <img 
+          src="https://images.pexels.com/photos/358070/pexels-photo-358070.jpeg"
+          alt="Racing Pattern"
+          className="w-full h-full object-cover"
+        />
+      </div>
+      
       <div className="max-w-7xl mx-auto px-6 py-16">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12">
           {/* Brand */}
